@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { LOCAL_BACKEND } from "../utils/api.js";
-import axios from "axios"
+import axios from "axios";
 import {
   Card,
   CardContent,
@@ -70,12 +70,19 @@ export const Signup = () => {
     if (!validateForm()) return;
 
     try {
-      const success = await axios.post(`${LOCAL_BACKEND}/users`, formData,{withCredentials:true});
-       console.log(success)
+      const success = await axios.post(
+        `${LOCAL_BACKEND}/users/register`,
+        formData,
+        {
+          withCredentials: true,
+        }
+      );
+      console.log(success);
       if (success.data.status) {
         toast({
           title: "Account created successfully!",
           description: "Welcome to OLX Clone",
+          
         });
         navigate("/");
       } else {

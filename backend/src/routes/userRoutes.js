@@ -5,15 +5,6 @@ import { createUser } from "../controller/userController.js";
 
 const user_routes = Router();
 
+user_routes.post("/register", createUser);
 
-user_routes.post("/",createUser);
-
-
-
-
-// POST /api/users/login - Login a user
-
-
-
-export default user_routes
-
+export default user_routes;

@@ -15,7 +15,7 @@ export const createUser = async (req, res) => {
     const user = await UserModel.create({ name, email, password, phone });
 
     if (user) {
-      const token = await jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
+      const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
         expiresIn: "1h",
       });
       return res
@@ -31,6 +31,7 @@ export const createUser = async (req, res) => {
           name: user.name,
           email: user.email,
           phone: user.phone,
+          message: "user created successfully",
           token,
           status: true,
         });
